@@ -1,0 +1,92 @@
+
+
+(done)- classe : Partie
+(ok)    - Vector<Joueur> joueurs;
+(ok)    - Ballon b;
+(ok)    - int tailleX
+(ok)    - int tailleY
+(ok)    -int cell_size   
+
+(done)- Classe Ballon
+(ok)    - Point pos;
+(ok)    - Joueur joueur_act;
+(ok)    - String image;
+(ok)    - Point deplacement
+(ok)    -fonction :   
+(ok)             - fonction qui verifie si le placement de la balle est bon ou pas : verifierPlacementB(Joueur j,int tailleX,int tailleY,int cell_size)
+(ok)               - fonction qui verifie si le ballon touche un pion : verifContactPiece(int x,int y)
+                        - si la position d'une piece du joueur est pareil que le ballon : 
+                            - le pv de la piece diminue en appelant le diminuerPvPiece(degat)
+                            - le joueur_act sera donc l'autre joueur
+                        - sinon ça retourne false
+(ok)                -fonction qui verifie si le ballon le bord vertical : verifierContactBV(int taille du plateau x,int cell_size)
+                        - si la position du ballon en x  <= 0*cell_size
+                            - this.setPos(0*cell_size,this.getPos().getY())
+                            - Point new_dep(this.getDeplacement().getX()*-1,this.getDeplacement().getY)
+                            - this.setDep(new_dep)
+                        - si la position du ballon en x  >= tailleX*cell_size
+                            - this.setPos(tailleX*cell_size,this.getPos().getY())
+                            - Point new_dep(this.getDeplacement().getX()*-1,this.getDeplacement().getY)
+                            - this.setDep(new_dep)
+                        -sinon return false
+(ok)                -fonction qui verifie si le ballon touche le bord horizontal : verifierContactBH(int tailleY,int cell_size)
+                        - si la position du ballon en y  <= 0*cell_size
+                            - this.setPos(this.getPos().getX(),0*cell_size)
+                            - le joueur_act sera donc l'autre joueur
+                        - si la position du ballon en y  >= tailleY*cell_size
+                            - this.setPos(this.getPos().getX(),tailleY*cell_size)
+                            - le joueur_act sera donc l'autre joueur
+                        -sinon return false
+(ok)                -fonction qui deplaceSimple()
+                        - Point new_pos= Point(Pos.getX()+dep.getX(),Pos.getY()+dep.getY())
+                        - this.setPos(new_pos)
+(ok)                -fonction qui deplace le ballon : deplacerB(int tailleX,int tailleY,int cell_size,double boardX,double boardY)
+                        - deplaceSimple()
+                        - int caseX = (int) ((this.getPos().getX()-boardX)/cell_size)
+                        - int caseY=(int) ((this.getPos().getY()-boardY)/cell_size)
+                        - verifier contact piece (caseX,caseY)
+                        - verifier contact bordure vertical (tailleX,cell_size)
+                        - verifier contact bordure horizontal (tailleY,cell_size)
+
+
+
+(done)- Classe : Joueur
+(ok)    -int id;
+(ok)    - String nom;
+(ok)    - Vector<Piece>
+(ok)    - Fonction :
+(ok)                - overide de la fonction .equals 
+                            - if(this.getId()!=j2.getId())
+ (ok)               -pas de fonction specifique a part le getter et setters
+
+
+(done)-classe : Piece
+(ok)    - String nom
+(ok)    - Point position
+(ok)    - String image
+(ok)    - String couleur
+(ok)    - double pv; 
+(ok)    - Classe Fille :    
+(ok)        - Classe : Roi.java
+(ok)            - nom = Roi
+(ok)            - si couleur == blanc ? image= assets/img/blanc/k.png : image= assets/img/noir/k.png
+(ok)        - Classe : Tour.java
+(ok)            - nom = Tour
+(ok)           - si couleur == blanc ? image= assets/img/blanc/t.png : image= assets/img/noir/t.png
+(ok)        - Classe : Pion.java
+(ok)            - nom = Pion
+(ok)            - si couleur == blanc ? image= assets/img/blanc/p.png : image= assets/img/noir/p.png
+(ok)    - Fonction :
+(ok)        - fonction qui diminue le pv du pion : diminuerPvPiece(double degat)
+                - this.setPv(this.getPv()-degat) 
+(todo)      - fonction qui deplace un la position du pion : deplacerPion(Point ecart)
+                -Point nv= new Point(this.getPosition().getX()+ecart.getX(),this.getPosition().getY()+ecart.getY())
+                -this.setPosition()
+(ok)        - pas encore de fonction specifique a part les getters et setters
+
+(done)- interface :
+(ok)        - dessinerPlateau()
+(ok)        -dessinerPiece()
+(ok)        -faire la fleche de direction (se documenter sur chat)
+(ok)        - faire la joge de la vitesse 
+(ok)        - bouton lancer qui appelle la fonction deplacerBallon() dans ballon.java
